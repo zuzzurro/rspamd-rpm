@@ -15,6 +15,7 @@ Patch1:           use-system-ssl-ciphers.patch
 
 BuildRequires:    cmake
 BuildRequires:    gcc-c++
+BuildRequires:    perl-interpreter
 
 BuildRequires:    file-devel
 BuildRequires:    glib2-devel
