@@ -1,6 +1,6 @@
 Name:             rspamd
 Version:          4.3.3
-Release:          2%{?dist}
+Release:          3%{?dist}
 Summary:          Rapid spam filtering system
 License:          ASL 2.0 and LGPLv3 and BSD and MIT and CC0 and zlib
 URL:              https://www.rspamd.com/
@@ -15,7 +15,6 @@ Patch1:           use-system-ssl-ciphers.patch
 
 BuildRequires:    cmake
 BuildRequires:    gcc-c++
-BuildRequires:    perl-interpreter
 
 BuildRequires:    file-devel
 BuildRequires:    glib2-devel
@@ -45,19 +44,7 @@ BuildRequires:    libarchive-devel
 BuildRequires:    systemd-rpm-macros
 
 %{?systemd_requires}
-%{?sysusers_requires_compat}
-Requires:         vectorscan
-Requires:         jemalloc
 Requires:         logrotate
-Requires:         openblas
-Requires:         luajit
-Requires:         pcre2
-
-Requires:         fmt
-Requires:         zlib
-Requires:         libzstd
-Requires:         libcurl
-Requires:         libarchive
 
 %description
 Rspamd is a rapid, modular and lightweight spam filter. It is designed to work
@@ -108,14 +95,12 @@ rm -rf freebsd
 
 %cmake_build
 
-%pre
-%sysusers_create_compat %{SOURCE3}
-
 %install
 %cmake_install
-# The tests install some files we don't want so ship
+# The tests install some files we don't want to ship
 rm -f %{buildroot}%{_libdir}/debug/usr/bin/rspam*
 install -Ddm 0755 %{buildroot}%{_localstatedir}/log/%{name}
+install -Ddm 0755 %{buildroot}%{_sharedstatedir}/%{name}
 install -Ddm 0755 %{buildroot}%{_rundir}/%{name}
 install -Ddm 0755 %{buildroot}%{_sysconfdir}/%{name}/{local,override}.d/
 install -Dpm 0644 %{SOURCE1} %{buildroot}%{_presetdir}/80-rspamd.preset
@@ -177,7 +162,8 @@ install -Dpm 0644 LICENSE.md %{buildroot}%{_docdir}/licenses/LICENSE.md
 %dir %{_sysconfdir}/%{name}/{lua,modules}.local.d
 %{_sysconfdir}/%{name}/{lua,modules}.local.d/*
 
-%dir %attr(0750,%{name},%{name}) %{_rundir}/%{name}
+%ghost %dir %attr(0750,%{name},%{name}) %{_rundir}/%{name}
+%dir %attr(0750,%{name},%{name}) %{_sharedstatedir}/%{name}
 %dir %attr(0750,%{name},%{name}) %{_localstatedir}/log/%{name}
 
 %{_sysusersdir}/%{name}.conf
