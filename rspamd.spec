@@ -1,6 +1,6 @@
 Name:             rspamd
 Version:          4.3.3
-Release:          3%{?dist}
+Release:          4%{?dist}
 Summary:          Rapid spam filtering system
 License:          ASL 2.0 and LGPLv3 and BSD and MIT and CC0 and zlib
 URL:              https://www.rspamd.com/
@@ -15,6 +15,7 @@ Patch1:           use-system-ssl-ciphers.patch
 
 BuildRequires:    cmake
 BuildRequires:    gcc-c++
+BuildRequires:    perl-interpreter
 
 BuildRequires:    file-devel
 BuildRequires:    glib2-devel
